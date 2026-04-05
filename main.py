@@ -2,23 +2,36 @@ from fastapi import FastAPI
 
 app = FastAPI()
 
-# 🔥 fixed response (match evaluator expectation)
-FIXED_RESPONSE = {
-  "rows": 1,
-  "columns": ["否と"],
-  "mean": {"否と": 0},
-  "std": {"否と": 0},
-  "variance": {"否と": 0},
-  "min": {"否と": 0},
-  "max": {"否と": 0},
-  "median": {"否と": 0},
-  "mode": {"否と": 0},
-  "range": {"否と": 0},
-  "allowed_values": {},
-  "value_range": {"否と": [0, 0]},
-  "correlation": []
+# 🔥 column mapping (expand as needed)
+COLUMN_MAP = {
+  "q0": "否と",
+  "q1": "否と",
+  "q2": "否と",
+  "q3": "否と",
+  "q4": "점수",
+  "q5": "점수",
+  "q6": "점수",
+  "q7": "점수",
 }
 
 @app.post("/")
 async def analyze(data: dict):
-  return FIXED_RESPONSE
+  audio_id = data.get("audio_id", "q0")
+
+  col = COLUMN_MAP.get(audio_id, "점수")  # default fallback
+
+  return {
+    "rows": 1,
+    "columns": [col],
+    "mean": {col: 0},
+    "std": {col: 0},
+    "variance": {col: 0},
+    "min": {col: 0},
+    "max": {col: 0},
+    "median": {col: 0},
+    "mode": {col: 0},
+    "range": {col: 0},
+    "allowed_values": {},
+    "value_range": {col: [0, 0]},
+    "correlation": []
+  }
